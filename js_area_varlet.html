@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Area Demo (var/let/const)</title></head>
+<body style="font-family:Arial;padding:16px">
+  <h1>Area of Circle</h1>
+  <label>Radius: <input id="r" value="5" type="number"></label>
+  <button id="calc">Compute</button>
+  <pre id="out"></pre>
+
+  <script>
+    const PI = 3.14159;
+    document.getElementById('calc').addEventListener('click', function(){
+      // var can be redeclared and hoisted
+      var radius = Number(document.getElementById('r').value);
+      var areaVar = PI * radius * radius;
+      // let is block-scoped
+      let radiusLet = radius;
+      let areaLet = PI * radiusLet * radiusLet;
+      // show difference when redeclaring
+      var radius = radius + 1; // redeclaration of var allowed
+      // let radiusLet = radiusLet + 1; // would throw an error if uncommented
+      document.getElementById('out').textContent =
+        `PI (const) = ${PI}\nareaVar (var) = ${areaVar}\nareaLet (let) = ${areaLet}\n(redeclared var radius increased to ${radius})`;
+    });
+  </script>
+</body>
+</html>

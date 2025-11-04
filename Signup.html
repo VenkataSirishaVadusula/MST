@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IEKart - Signup</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>body{font-family:Arial;padding:16px} form{max-width:500px}</style>
+</head>
+<body>
+  <h1 id="signupHeading">Create account</h1>
+
+  <form id="signup" action="javascript:void(0)">
+    <label for="fullname">Full name</label><br>
+    <input id="fullname" name="fullname" type="text" required minlength="6" pattern="[A-Za-z][A-Za-z0-9 ]+" spellcheck="true"><br><br>
+
+    <label for="email">Email</label><br>
+    <input id="email" name="email" type="email" required><br><br>
+
+    <label for="password">Password</label><br>
+    <input id="password" name="password" type="password" required minlength="6" aria-describedby="pwdHelp"><br>
+    <small id="pwdHelp">Minimum 6 characters; letters, numbers and symbols allowed.</small><br><br>
+
+    <label for="dob">Date of Birth</label><br>
+    <input id="dob" name="dob" type="date"><br><br>
+
+    <label for="color">Favorite color</label><br>
+    <input id="color" name="color" type="color"><br><br>
+
+    <label for="bio">Bio (editable)</label><br>
+    <div id="bio" contenteditable="true" style="border:1px solid #ccc;padding:8px;min-height:60px">Tell us about yourself...</div><br>
+
+    <input type="submit" value="Sign Up">
+    <input type="reset" value="Reset">
+  </form>
+
+  <script>
+    // use id to enhance functionality
+    document.getElementById('signup').addEventListener('submit', function(){
+      const name = document.getElementById('fullname').value;
+      alert('Signed up: ' + name);
+    });
+  </script>
+</body>
+</html>

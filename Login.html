@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IEKart - Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>body{font-family:Arial;padding:16px} form{max-width:360px}</style>
+</head>
+<body>
+  <h1>Login</h1>
+  <form action="javascript:void(0)" id="loginForm">
+    <label for="user">Username:</label><br>
+    <input id="user" name="user" type="text" required><br><br>
+    <label for="pass">Password:</label><br>
+    <input id="pass" name="pass" type="password" required><br><br>
+    <button type="submit">Login</button>
+    <button type="reset">Reset</button>
+  </form>
+
+  <p>
+    <a href="Signup.html">Sign Up</a> |
+    <a href="Track.html">Track Order</a>
+  </p>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      alert('Login submitted (demo).');
+    });
+  </script>
+</body>
+</html>

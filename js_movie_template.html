@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Movie Details</title></head>
+<body style="font-family:Arial;padding:16px">
+  <h1>Movie Info</h1>
+  <div id="movie"></div>
+
+  <script>
+    const movieName = "Starlight Adventures";
+    const starring = ["A. Actor","B. Star"];
+    const language = "English";
+    const ratings = 4.5;
+    const movieHTML = `
+      <h2>${movieName}</h2>
+      <p><strong>Starring:</strong> ${starring.join(', ')}</p>
+      <p><strong>Language:</strong> ${language}</p>
+      <p><strong>Ratings:</strong> ${ratings} / 5</p>
+    `;
+    document.getElementById('movie').innerHTML = movieHTML;
+  </script>
+</body>
+</html>

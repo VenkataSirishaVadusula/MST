@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Ticket Booking Demo</title></head>
+<body style="font-family:Arial;padding:16px">
+  <h1>Book Tickets</h1>
+  <label>Number of seats: <input id="n" type="number" value="1" min="1"></label>
+  <button id="calc">Calculate</button>
+  <pre id="result"></pre>
+
+  <script>
+    const PRICE = 150;
+    const baseDiscounts = [3,5,7,9,11]; // for customers 1..5 as example
+
+    // calculateCost and calculateDiscount as arrow functions
+    const calculateDiscount = seats => {
+      if(seats <= 2) return 0;
+      if(seats >= 6) return null; // booking not allowed
+      let discounts = 0;
+      for(let i=1;i<=Math.min(seats,5);i++){
+        discounts += baseDiscounts[i-1];
+      }
+      return discounts / seats; // average discount percent per seat
+    };
+
+    const calculateCost = seats => {
+      if(seats <= 2) return seats * PRICE;
+      if(seats >= 6) return null;
+      const discPercent = calculateDiscount(seats);
+      const total = seats * PRICE;
+      const discounted = total * (1 - discPercent/100);
+      return { total, discounted, discPercent };
+    };
+
+    document.getElementById('calc').addEventListener('click', function(){
+      const seats = Number(document.getElementById('n').value);
+      const res = calculateCost(seats);
+      const out = document.getElementById('result');
+      if(res === null) out.textContent = 'Booking not allowed for 6 or more seats.';
+      else if(typeof res === 'number') out.textContent = `Total: ₹${res}`;
+      else out.textContent = `Total: ₹${res.total}\nDiscount% (avg): ${res.discPercent.toFixed(2)}%\nPayable: ₹${res.discounted.toFixed(2)}`;
+    });
+
+    // loop versions demonstration (for, while, do-while) to list discount per customer up to 5
+    function demoLoops(){
+      let s=3;
+      // for
+      let forOut = [];
+      for(let i=1;i<=5;i++) forOut.push(baseDiscounts[i-1]);
+      // while
+      let j=1; let whileOut=[];
+      while(j<=5){ whileOut.push(baseDiscounts[j-1]); j++; }
+      // do-while
+      let k=1; let doOut=[];
+      do { doOut.push(baseDiscounts[k-1]); k++; } while(k<=5);
+      console.log('for',forOut,'while',whileOut,'doWhile',doOut);
+    }
+    demoLoops();
+  </script>
+</body>
+</html>
